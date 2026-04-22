@@ -1,31 +1,84 @@
-<!doctype html>
-<html>
-  <head>
-    <title>LA TV Shows | Home</title>
-    <meta name="description" content="A Catalog of Shows Set in Los Angeles" />
-    <link rel="stylesheet" href="style.css" />
-    <script type="text/javascript" src="scripts.js"></script>
-  </head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BMW Heritage | 3, 5, 7 Series Catalog</title>
+    <meta name="description" content="An engineering deep-dive into the most iconic BMW sedans throughout the years">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+    <script defer src="scripts.js"></script>
+</head>
 
-  <body>
-    <header class="main-header">
-      <h1 class="title">LA TV Shows</h1>
+<body>
+    <div id="welcome-screen">
+        <div id="road-scene">
+            <div id="road">
+                <div class="lane-line" id="lane1"></div>
+                <div class="lane-line" id="lane2"></div>
+                <div class="lane-line" id="lane3"></div>
+            </div>
+            <div id="car-wrapper" class="driving-in">
+                <img src="https://example.com/bmw-classic-side.png" alt="Classic BMW" id="hero-car">
+                <div class="brake-dust" id="dust1"></div>
+            </div>
+        </div>
+        <div id="welcome-text">
+            <span id="welcome-badge">EST. 1916</span>
+            <h1 id="welcome-title">THE ULTIMATE DRIVING MACHINE <span>CATALOG</span></h1>
+            <p id="welcome-subtitle">A technical retrospective of the 3, 5, and 7 Series lineage throughout the years.</p>
+            <button id="enter-btn">ENTER ARCHIVE <span class="btn-arrow">→</span></button>
+        </div>
+    </div>
+
+    <header class="main-header hidden" id="main-header">
+        <div id="header-left">
+            <div id="header-titles">
+                <h1 id="site-name">BMW HERITAGE</h1>
+                <span id="site-tagline">3 / 5 / 7 SERIES ARCHIVE</span>
+            </div>
+        </div>
+
+        <nav id="header-controls">
+            <input type="text" id="search-input" placeholder="Search Chassis (e.g. E46)..." />
+            <div class="filter-group">
+                <button class="filter-btn active" data-series="all">All</button>
+                <button class="filter-btn" data-series="3">3</button>
+                <button class="filter-btn" data-series="5">5</button>
+                <button class="filter-btn" data-series="7">7</button>
+            </div>
+            <button id="sort-btn">POWER ↑</button>
+        </nav>
     </header>
-    <div id="card-container"></div>
-    <div class="card" style="display: none">
-      <div class="card-content">
-        <h2>TV Show Title</h2>
-        <img src="" alt="TV Show Poster" />
-        <ul>
-          <li>Bullet Point 1</li>
-          <li>Bullet Point 2</li>
-          <li>Bullet Point 3</li>
-        </ul>
-      </div>
-    </div>
-    <div class="footer">
-      <button onclick="quoteAlert()">Get A Quote!</button>
-      <button onclick="removeLastCard()">Remove A Card!</button>
-    </div>
-  </body>
+
+    <main id="catalog" class="hidden">
+        <div id="card-container">
+            </div>
+
+        <div class="card" style="display: none" id="card-template">
+            <div class="card-image-wrap">
+                <img src="" alt="BMW Model" class="card-img" />
+                <span class="card-series-badge">SERIES</span>
+            </div>
+            <div class="card-content">
+                <div class="card-top-row">
+                    <h2 class="card-title">Model Name</h2>
+                    <span class="card-years">0000-0000</span>
+                </div>
+                <div class="card-chassis">CHASSIS</div>
+                <ul class="card-specs">
+                    <li><span class="spec-label">Engine</span><span class="spec-value">--</span></li>
+                    <li><span class="spec-label">HP</span><span class="spec-value">--</span></li>
+                </ul>
+                <p class="card-description"></p>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer hidden" id="main-footer">
+        <button id="remove-btn">Remove Last Entry</button>
+        <p id="footer-copy">Vincent Nguyen</p>
+        <button id="back-to-top">Back to Top</button>
+    </footer>
+</body>
 </html>
